@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Abhaya Ayurveda – Admin Dashboard</title>
+  <meta name="robots" content="noindex, nofollow"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Yatra+One&display=swap" rel="stylesheet"/>
+  <!-- Chart.js for analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- jsPDF + autoTable for PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <!-- SheetJS for Excel export -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="/static/css/admin.css"/>
+</head>
+<body>
+
+  <!-- ===== PIN GATE ===== -->
+  <div id="pinGate" class="pin-gate">
+    <div class="pin-card">
+      <div class="pin-logo">
+        <img src="/static/img/logo.png" class="brand-logo" alt="Abhaya Ayurveda Logo">
+        <span class="brand-name">Abhaya Ayurveda</span>
+      </div>
+      <div class="pin-lotus">🌸</div>
+      <h2>Admin Access</h2>
+      <p>Enter your administrator PIN to continue</p>
+      <div class="pin-input-wrap">
+        <input type="password" id="pinInput" placeholder="Enter PIN" maxlength="20" autocomplete="current-password"/>
+        <button id="pinSubmit" class="pin-btn">Unlock ✦</button>
+      </div>
+      <p class="pin-error" id="pinError"></p>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN SHELL ===== -->
+  <div id="adminShell" class="admin-shell hidden">
+
+    <!-- Sidebar -->
+    <aside class="a-sidebar" id="aSidebar">
+      <div class="a-sidebar-brand">
+        <img src="/static/img/logo.png" class="brand-logo" alt="Abhaya Ayurveda Logo">
+        <span class="brand-name">Abhaya Ayurveda</span>
+      </div>
+      <span class="a-sidebar-label">Admin Panel</span>
+
+      <nav class="a-nav" aria-label="Admin Navigation">
+        <a class="a-nav-item active" data-section="overview" id="nav-overview">
+          <span class="a-nav-icon">📊</span> Overview
+        </a>
+        <a class="a-nav-item" data-section="visitors" id="nav-visitors">
+          <span class="a-nav-icon">👥</span> Visitors
+        </a>
+        <a class="a-nav-item" data-section="consultations" id="nav-consultations">
+          <span class="a-nav-icon">📋</span> Consultations
+        </a>
+        <a class="a-nav-item" data-section="content" id="nav-content">
+          <span class="a-nav-icon">🖊️</span> Content
+        </a>
+        <a class="a-nav-item" data-section="doctors" id="nav-doctors">
+          <span class="a-nav-icon">🩺</span> Doctors
+        </a>
+        <a class="a-nav-item" data-section="programs" id="nav-programs">
+          <span class="a-nav-icon">📢</span> Programs
+        </a>
+        <a class="a-nav-item" data-section="leads" id="nav-leads">
+          <span class="a-nav-icon">📝</span> Assessment Leads
+        </a>
+        <a class="a-nav-item" data-section="analytics" id="nav-analytics">
+          <span class="a-nav-icon">📈</span> Analytics
+        </a>
+      </nav>
+
+      <div class="a-sidebar-footer">
+        <a href="/" class="a-sidebar-link">← Back to Site</a>
+        <button id="adminLogout" class="a-logout-btn">Log Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="a-main">
+
+      <!-- Top Bar -->
+      <header class="a-topbar">
+        <button class="a-menu-toggle" id="aMenuToggle" aria-label="Toggle menu">☰</button>
+        <div class="a-topbar-title" id="aTopbarTitle">Overview</div>
+        <div class="a-topbar-right">
+          <span id="aDateTime" class="a-datetime"></span>
+          <span class="a-status-dot"></span>
+          <span style="font-size:0.85rem;color:var(--text-muted)">Live</span>
+        </div>
+      </header>
+
+      <!-- ── OVERVIEW SECTION ── -->
+      <section class="a-section active" id="section-overview">
+        <div class="a-section-header">
+          <h1>Dashboard Overview</h1>
+          <p>Real-time snapshot of Abhaya Ayurveda's performance</p>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid">
+          <div class="kpi-card kpi-visitors">
+            <div class="kpi-icon">👥</div>
+            <div class="kpi-info">
+              <span class="kpi-label">Today's Visitors</span>
+              <span class="kpi-num" id="kpi-today">—</span>
+              <span class="kpi-sub" id="kpi-today-unique">— unique</span>
+            </div>
+          </div>
+          <div class="kpi-card kpi-total">
+            <div class="kpi-icon">📊</div>
+            <div class="kpi-info">
+              <span class="kpi-label">Total Visits (30d)</span>
+              <span class="kpi-num" id="kpi-total">—</span>
+              <span class="kpi-sub" id="kpi-unique">— unique users</span>
+            </div>
+          </div>
+          <div class="kpi-card kpi-consult">
+            <div class="kpi-icon">📋</div>
+            <div class="kpi-info">
+              <span class="kpi-label">Consultations</span>
+              <span class="kpi-num" id="kpi-consult">—</span>
+              <span class="kpi-sub">All time</span>
+            </div>
+          </div>
+          <div class="kpi-card kpi-media">
+            <div class="kpi-icon">🖊️</div>
+            <div class="kpi-info">
+              <span class="kpi-label">Media Posts</span>
+              <span class="kpi-num" id="kpi-media">—</span>
+              <span class="kpi-sub">Published</span>
+            </div>
+          </div>
+          <div class="kpi-card" style="background:linear-gradient(135deg,rgba(45,94,46,0.12),rgba(62,168,62,0.06));border-color:rgba(45,94,46,0.2)">
+            <div class="kpi-icon">📝</div>
+            <div class="kpi-info">
+              <span class="kpi-label">Assessment Results</span>
+              <span class="kpi-num" id="kpi-leads">—</span>
+              <span class="kpi-sub">Contacts captured</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini charts row -->
+        <div class="overview-charts">
+          <div class="oc-card">
+            <h3>Daily Visits (Last 14 Days)</h3>
+            <canvas id="miniVisitChart" height="90"></canvas>
+          </div>
+          <div class="oc-card">
+            <h3>Consultations by Condition</h3>
+            <canvas id="miniCondChart" height="90"></canvas>
+          </div>
+          <div class="oc-card">
+            <h3>Top Pages</h3>
+            <div id="topPageslist" class="top-pages-list"></div>
+          </div>
+        </div>
+
+        <!-- Recent consultations mini-table -->
+        <div class="a-card" style="margin-top:2rem;">
+          <div class="a-card-header">
+            <h3>Recent Consultations</h3>
+            <button class="a-btn-sm" onclick="switchSection('consultations')">View All →</button>
+          </div>
+          <div class="a-table-wrap">
+            <table class="a-table" id="recentConsultTable">
+              <thead><tr><th>Name</th><th>Condition</th><th>Date</th></tr></thead>
+              <tbody id="recentConsultBody"><tr><td colspan="3" class="t-loading">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── VISITORS SECTION ── -->
+      <section class="a-section" id="section-visitors">
+        <div class="a-section-header">
+          <h1>Visitor Log</h1>
+          <p>All page visit records (last 200)</p>
+        </div>
+        <div class="a-card">
+          <div class="a-card-header">
+            <h3>Page Visits</h3>
+            <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
+              <input type="text" id="visitorSearch" placeholder="Filter by page or IP…" class="a-search"/>
+              <button class="a-btn-sm" id="exportVisitorsCsvBtn">⬇ CSV</button>
+              <button class="a-btn-sm" id="exportVisitorsExcelBtn" style="background:linear-gradient(135deg,#2D7D2D,#3EA83E)">⬇ Excel</button>
+              <button class="a-btn-sm" id="exportVisitorsPdfBtn" style="background:linear-gradient(135deg,#8B1A1A,#C0392B)">⬇ PDF</button>
+            </div>
+          </div>
+          <div class="a-table-wrap">
+            <table class="a-table" id="visitorsTable">
+              <thead><tr><th>#</th><th>Page</th><th>IP (Anonymised)</th><th>User Agent</th><th>Timestamp</th></tr></thead>
+              <tbody id="visitorsBody"><tr><td colspan="5" class="t-loading">Loading…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="a-table-footer" id="visitorsPager"></div>
+        </div>
+      </section>
+
+      <!-- ── CONSULTATIONS SECTION ── -->
+      <section class="a-section" id="section-consultations">
+        <div class="a-section-header">
+          <h1>Consultation Requests</h1>
+          <p>All submitted consultation forms</p>
+        </div>
+        <div class="a-card">
+          <div class="a-card-header">
+            <h3>All Submissions</h3>
+            <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+              <input type="text" id="consultSearch" placeholder="Search name / condition…" class="a-search"/>
+              <select id="consultFilter" class="a-select">
+                <option value="">All Conditions</option>
+                <option>Diabetes</option>
+                <option>Thyroid</option>
+                <option>Skin Disease</option>
+                <option>Eye Disease</option>
+                <option>Hair Disease</option>
+                <option>Body Disease</option>
+                <option>Arthritis</option>
+              </select>
+              <button class="a-btn-sm" id="exportCsvBtn">⬇ CSV</button>
+              <button class="a-btn-sm" id="exportExcelBtn" style="background:linear-gradient(135deg,#2D7D2D,#3EA83E)">⬇ Excel</button>
+              <button class="a-btn-sm" id="exportPdfBtn" style="background:linear-gradient(135deg,#8B1A1A,#C0392B)">⬇ PDF</button>
+            </div>
+          </div>
+          <div class="a-table-wrap">
+            <table class="a-table" id="consultTable">
+              <thead>
+                <tr>
+                  <th>#</th><th>Name</th><th>Age</th><th>Sex</th>
+                  <th>Condition</th><th>Email</th><th>Message</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="consultBody"><tr><td colspan="8" class="t-loading">Loading…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="a-table-footer" id="consultPager"></div>
+        </div>
+      </section>
+
+      <!-- ── CONTENT MANAGER SECTION ── -->
+      <section class="a-section" id="section-content">
+        <div class="a-section-header">
+          <h1>Content Manager</h1>
+          <p>Publish and manage media posts visible on the Media page</p>
+        </div>
+
+        <!-- Post Form -->
+        <div class="a-card content-form-card">
+          <div class="a-card-header">
+            <h3>✦ Create New Post</h3>
+          </div>
+
+          <form id="contentForm">
+            <!-- Type selector -->
+            <div class="cf-type-row" role="radiogroup">
+              <label class="cf-type-btn">
+                <input type="radio" name="cType" value="testimonial" checked id="ct-testimonial"/>
+                <span class="cf-type-inner"><span>⭐</span> Testimonial</span>
+              </label>
+              <label class="cf-type-btn">
+                <input type="radio" name="cType" value="video" id="ct-video"/>
+                <span class="cf-type-inner"><span>▶</span> Video</span>
+              </label>
+              <label class="cf-type-btn">
+                <input type="radio" name="cType" value="blog" id="ct-blog"/>
+                <span class="cf-type-inner"><span>📖</span> Blog</span>
+              </label>
+            </div>
+
+            <!-- Common fields -->
+            <div class="cf-grid">
+              <div class="cf-group cf-full">
+                <label>Title / Headline <span class="cf-req">*</span></label>
+                <input type="text" id="cf-title" placeholder="Enter a clear, engaging title" required/>
+              </div>
+              <div class="cf-group cf-full">
+                <label id="cf-content-label">Content / Body <span class="cf-req">*</span></label>
+                <textarea id="cf-content" rows="5" placeholder="Write the full content here…" required></textarea>
+              </div>
+              <div class="cf-group">
+                <label>Author Name</label>
+                <input type="text" id="cf-author" placeholder="Abhaya Ayurveda Team"/>
+              </div>
+
+              <!-- Testimonial-specific -->
+              <div class="cf-group cf-cond" id="cf-cond-testimonial">
+                <label>Patient Name</label>
+                <input type="text" id="cf-patient" placeholder="e.g. Priya Sharma"/>
+              </div>
+              <div class="cf-group cf-cond" id="cf-cond-testimonial2">
+                <label>Condition</label>
+                <input type="text" id="cf-condition" placeholder="e.g. Diabetes"/>
+              </div>
+              <div class="cf-group cf-cond" id="cf-cond-testimonial3">
+                <label>Location</label>
+                <input type="text" id="cf-location" placeholder="e.g. Mumbai"/>
+              </div>
+              <div class="cf-group cf-cond" id="cf-cond-testimonial4">
+                <label>Rating (1–5)</label>
+                <input type="number" id="cf-rating" min="1" max="5" value="5"/>
+              </div>
+
+              <!-- Video-specific -->
+              <div class="cf-group cf-full cf-cond hidden" id="cf-cond-video">
+                <label>YouTube / Vimeo URL <span class="cf-req">*</span></label>
+                <input type="url" id="cf-video-url" placeholder="https://youtu.be/xxxxx or https://vimeo.com/xxxxx"/>
+                <span class="cf-hint">Paste the full YouTube or Vimeo URL. It will be auto-embedded.</span>
+              </div>
+
+              <!-- Blog-specific -->
+              <div class="cf-group cf-cond hidden" id="cf-cond-blog">
+                <label>Category</label>
+                <input type="text" id="cf-category" placeholder="e.g. Lifestyle, Herbs, Panchakarma"/>
+              </div>
+              <div class="cf-group cf-cond hidden" id="cf-cond-blog2">
+                <label>Cover Image URL</label>
+                <input type="url" id="cf-cover" placeholder="https://example.com/image.jpg"/>
+              </div>
+              <div class="cf-group cf-cond hidden" id="cf-cond-blog3">
+                <label>Read Time</label>
+                <input type="text" id="cf-readtime" placeholder="e.g. 5 min read"/>
+              </div>
+
+            </div>
+
+            <div style="display:flex;gap:1rem;align-items:center;margin-top:1.5rem;flex-wrap:wrap;">
+              <button type="submit" class="a-btn-primary" id="cfSubmitBtn">
+                <span id="cfBtnText">Publish Post ✦</span>
+              </button>
+              <p class="cf-result" id="cfResult"></p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Existing posts -->
+        <div class="a-card" style="margin-top:2rem;">
+          <div class="a-card-header">
+            <h3>Published Posts</h3>
+            <select id="contentFilterType" class="a-select">
+              <option value="">All Types</option>
+              <option value="testimonial">Testimonials</option>
+              <option value="video">Videos</option>
+              <option value="blog">Blogs</option>
+            </select>
+          </div>
+          <div id="contentList" class="content-list">
+            <div class="t-loading">Loading posts…</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── ANALYTICS SECTION ── -->
+      <section class="a-section" id="section-analytics">
+        <div class="a-section-header">
+          <h1>Site Analytics</h1>
+          <p>Deep insights into Abhaya Ayurveda's traffic and engagement</p>
+        </div>
+
+        <div class="analytics-kpi-row" id="analyticsKpiRow">
+          <div class="an-kpi"><span class="an-num" id="an-total">—</span><span class="an-label">Total Visits (30d)</span></div>
+          <div class="an-kpi"><span class="an-num" id="an-unique">—</span><span class="an-label">Unique Users</span></div>
+          <div class="an-kpi"><span class="an-num" id="an-today">—</span><span class="an-label">Today's Visits</span></div>
+          <div class="an-kpi"><span class="an-num" id="an-consult">—</span><span class="an-label">Total Consultations</span></div>
+        </div>
+
+        <div class="analytics-charts">
+          <div class="a-card chart-card chart-large">
+            <h3>Daily Visits — Last 30 Days</h3>
+            <canvas id="dailyVisitChart" height="100"></canvas>
+          </div>
+          <div class="a-card chart-card">
+            <h3>Consultations by Condition</h3>
+            <canvas id="condChart" height="220"></canvas>
+          </div>
+          <div class="a-card chart-card">
+            <h3>Page Popularity</h3>
+            <canvas id="pageChart" height="220"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── ASSESSMENT LEAD ANALYTICS SECTION ── -->
+      <section class="a-section" id="section-leads">
+        <div class="a-section-header">
+          <h1>📊 Lead Analytics</h1>
+          <p>Assessment lead tracking, user contact capture &amp; business conversion insights</p>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="kpi-grid" id="leadsKpiGrid" style="margin-bottom:2rem;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">
+          <div class="kpi-card" style="background:linear-gradient(135deg,rgba(212,160,23,0.14),rgba(232,118,10,0.07));border-color:rgba(212,160,23,0.25)">
+            <div class="kpi-icon">📝</div>
+            <div class="kpi-info">
+              <span class="kpi-label">Total Leads</span>
+              <span class="kpi-num" id="la-total">—</span>
+              <span class="kpi-sub">All assessments</span>
+            </div>
+          </div>
+          <div class="kpi-card" style="background:linear-gradient(135deg,rgba(45,94,46,0.14),rgba(62,168,62,0.07));border-color:rgba(45,94,46,0.25)">
+            <div class="kpi-icon">👤</div>
+            <div class="kpi-info">
+              <span class="kpi-label">Unique Contacts</span>
+              <span class="kpi-num" id="la-unique">—</span>
+              <span class="kpi-sub">Distinct users</span>
+            </div>
+          </div>
+          <div class="kpi-card" style="background:linear-gradient(135deg,rgba(139,26,26,0.14),rgba(192,57,43,0.07));border-color:rgba(139,26,26,0.25)">
+            <div class="kpi-icon">🚨</div>
+            <div class="kpi-info">
+              <span class="kpi-label">High / Mod Risk</span>
+              <span class="kpi-num" id="la-highrisk">—</span>
+              <span class="kpi-sub">Need follow-up</span>
+            </div>
+          </div>
+          <div class="kpi-card" style="background:linear-gradient(135deg,rgba(212,160,23,0.1),rgba(212,160,23,0.04));border-color:rgba(212,160,23,0.2)">
+            <div class="kpi-icon">📅</div>
+            <div class="kpi-info">
+              <span class="kpi-label">Today's Leads</span>
+              <span class="kpi-num" id="la-today">—</span>
+              <span class="kpi-sub">New contacts</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="analytics-charts" style="margin-bottom:2rem">
+          <div class="a-card chart-card chart-large">
+            <h3>📈 Daily Lead Trend — Last 30 Days</h3>
+            <canvas id="leadsTrendChart" height="100"></canvas>
+          </div>
+          <div class="a-card chart-card">
+            <h3>📋 Leads by Assessment</h3>
+            <canvas id="leadsAssessChart" height="260"></canvas>
+          </div>
+          <div class="a-card chart-card">
+            <h3>⚠️ Risk Distribution</h3>
+            <canvas id="leadsRiskChart" height="260"></canvas>
+          </div>
+        </div>
+
+        <!-- High-Risk Follow-up Table -->
+        <div class="a-card" style="margin-bottom:2rem;border-left:4px solid #C0392B">
+          <div class="a-card-header">
+            <h3 style="color:#C0392B">🚨 High-Risk Contacts — Priority Follow-Up</h3>
+            <span style="font-size:0.82rem;color:var(--text-muted)" id="hrCount">Loading…</span>
+          </div>
+          <div class="a-table-wrap">
+            <table class="a-table" id="highRiskTable">
+              <thead><tr><th>#</th><th>Contact</th><th>Assessment</th><th>Score</th><th>Risk</th><th>Date</th><th>Action</th></tr></thead>
+              <tbody id="highRiskBody"><tr><td colspan="7" class="t-loading">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Full Leads Table -->
+        <div class="a-card">
+          <div class="a-card-header">
+            <h3>All Assessment Records</h3>
+            <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
+              <input type="text" id="leadsSearch" placeholder="Search contact, assessment…" class="a-search"/>
+              <select id="leadsAssessFilter" class="a-select" style="max-width:175px">
+                <option value="">All Assessments</option>
+                <option>Prakruti Assessment</option>
+                <option>Obesity &amp; Weight</option>
+                <option>Diabetes Risk</option>
+                <option>Thyroid Health</option>
+                <option>Women's Health</option>
+                <option>Skin Disorders</option>
+                <option>Hair Fall</option>
+                <option>Mental Health</option>
+                <option>Gut Health</option>
+                <option>Joint Health</option>
+                <option>Sleep Quality</option>
+                <option>Energy &amp; Fatigue</option>
+                <option>Body Wisdom Calculator</option>
+                <option>Nadi Pariksha</option>
+                <option>Ama Toxin Test</option>
+                <option>Panchakarma Readiness</option>
+              </select>
+              <select id="leadsRiskFilter" class="a-select" style="max-width:130px">
+                <option value="">All Risk Levels</option>
+                <option value="high">High Risk</option>
+                <option value="mod">Moderate</option>
+                <option value="low">Low Risk</option>
+              </select>
+              <button class="a-btn-sm" id="exportLeadsCsvBtn">⬇ CSV</button>
+              <button class="a-btn-sm" id="exportLeadsExcelBtn" style="background:linear-gradient(135deg,#2D7D2D,#3EA83E)">⬇ Excel</button>
+              <button class="a-btn-sm" id="exportLeadsPdfBtn" style="background:linear-gradient(135deg,#8B1A1A,#C0392B)">⬇ PDF</button>
+            </div>
+          </div>
+          <div class="a-table-wrap">
+            <table class="a-table" id="leadsTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>📱 Contact</th>
+                  <th>Assessment Taken</th>
+                  <th>Score</th>
+                  <th>Risk</th>
+                  <th>Result Summary</th>
+                  <th>Date &amp; Time</th>
+                  <th>Follow-Up</th>
+                </tr>
+              </thead>
+              <tbody id="leadsBody"><tr><td colspan="8" class="t-loading">Loading…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="a-table-footer" id="leadsPager"></div>
+        </div>
+      </section>
+
+      <!-- ── DOCTORS SECTION ── -->
+      <section class="a-section" id="section-doctors">
+        <div class="a-section-header">
+          <h1>Doctor Management</h1>
+          <p>Add and manage doctor profiles visible on the main site</p>
+        </div>
+
+        <!-- Add Doctor Form -->
+        <div class="a-card content-form-card">
+          <div class="a-card-header">
+            <h3>🩺 Add New Doctor</h3>
+          </div>
+          <form id="doctorForm" enctype="multipart/form-data">
+            <div class="cf-grid">
+              <div class="cf-group">
+                <label>Doctor Name <span class="cf-req">*</span></label>
+                <input type="text" id="df-name" placeholder="e.g. Dr. Rajesh Kumar" required/>
+              </div>
+              <div class="cf-group">
+                <label>Specialization <span class="cf-req">*</span></label>
+                <input type="text" id="df-spec" placeholder="e.g. Panchakarma, Kayachikitsa" required/>
+              </div>
+              <div class="cf-group cf-full">
+                <label>Work Summary <span class="cf-req">*</span></label>
+                <textarea id="df-summary" rows="4" placeholder="Brief description of experience, qualifications and expertise…" required></textarea>
+              </div>
+              <div class="cf-group cf-full">
+                <label>Doctor Photo</label>
+                <div class="df-photo-upload">
+                  <input type="file" id="df-photo" accept="image/jpeg,image/png,image/webp,image/gif"/>
+                  <span class="cf-hint">Upload JPEG, PNG, WebP or GIF (max 5 MB recommended)</span>
+                  <div id="df-photo-preview" class="df-photo-preview"></div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:center;margin-top:1.5rem;flex-wrap:wrap;">
+              <button type="submit" class="a-btn-primary" id="dfSubmitBtn">
+                <span id="dfBtnText">Add Doctor ✦</span>
+              </button>
+              <p class="cf-result" id="dfResult"></p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Existing Doctors -->
+        <div class="a-card" style="margin-top:2rem;">
+          <div class="a-card-header">
+            <h3>Current Doctors</h3>
+            <span id="doctorCount" style="font-size:0.85rem;color:var(--text-muted)"></span>
+          </div>
+          <div id="doctorList" class="doctor-list">
+            <div class="t-loading">Loading doctors…</div>
+          </div>
+        </div>
+
+        <!-- Edit Doctor Modal -->
+        <div id="editDoctorModal" style="display:none;position:fixed;inset:0;background:rgba(42,26,8,0.65);backdrop-filter:blur(10px);z-index:9100;align-items:center;justify-content:center;">
+          <div style="background:var(--cream);border:1.5px solid rgba(212,160,23,0.35);border-radius:var(--radius-lg);padding:2.5rem;max-width:520px;width:92%;box-shadow:0 30px 80px rgba(42,26,8,0.3);position:relative;">
+            <button onclick="closeEditModal()" style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--text-muted);">✕</button>
+            <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--brown-dark);margin-bottom:1.5rem;">✏️ Edit Doctor Profile</h3>
+            <input type="hidden" id="editDoctorId"/>
+            <div class="cf-grid">
+              <div class="cf-group cf-full">
+                <label>Specialization <span class="cf-req">*</span></label>
+                <input type="text" id="edit-spec" placeholder="e.g. Panchakarma, Kayachikitsa"/>
+              </div>
+              <div class="cf-group cf-full">
+                <label>About the Doctor <span class="cf-req">*</span></label>
+                <textarea id="edit-summary" rows="4" placeholder="Brief description of experience, qualifications and expertise…"></textarea>
+              </div>
+              <div class="cf-group cf-full">
+                <label>Update Photo <span style="font-size:0.8rem;color:var(--text-muted);font-weight:400">(optional — leave blank to keep current)</span></label>
+                <div class="df-photo-upload">
+                  <input type="file" id="edit-photo" accept="image/jpeg,image/png,image/webp,image/gif"/>
+                  <span class="cf-hint">Upload JPEG, PNG, WebP or GIF (max 5 MB recommended)</span>
+                  <div id="edit-photo-preview" class="df-photo-preview"></div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:center;margin-top:1.5rem;flex-wrap:wrap;">
+              <button class="a-btn-primary" id="editDoctorSubmit" onclick="submitEditDoctor()">Save Changes ✦</button>
+              <button onclick="closeEditModal()" style="background:transparent;border:1.5px solid rgba(212,160,23,0.3);color:var(--gold-deep);padding:0.6rem 1.5rem;border-radius:50px;cursor:pointer;font-family:var(--font-body);font-weight:600;">Cancel</button>
+              <p class="cf-result" id="editDoctorResult"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── PROGRAMS SECTION ── -->
+      <section class="a-section" id="section-programs">
+        <div class="a-section-header">
+          <h1>Programs & Events</h1>
+          <p>Publish medical programs, workshops, and events visible on the main site</p>
+        </div>
+
+        <!-- Add Program Form -->
+        <div class="a-card content-form-card">
+          <div class="a-card-header">
+            <h3>📢 Create New Program</h3>
+          </div>
+          <form id="programForm">
+            <div class="cf-grid">
+              <div class="cf-group cf-full">
+                <label>Program Title <span class="cf-req">*</span></label>
+                <input type="text" id="pf-title" placeholder="e.g. 7-Day Panchakarma Detox Camp" required/>
+              </div>
+              <div class="cf-group cf-full">
+                <label>Description <span class="cf-req">*</span></label>
+                <textarea id="pf-desc" rows="4" placeholder="Detailed description of the program…" required></textarea>
+              </div>
+              <div class="cf-group">
+                <label>Date</label>
+                <input type="date" id="pf-date"/>
+              </div>
+              <div class="cf-group">
+                <label>Time</label>
+                <input type="text" id="pf-time" placeholder="e.g. 9:00 AM – 5:00 PM"/>
+              </div>
+              <div class="cf-group">
+                <label>Location</label>
+                <input type="text" id="pf-location" placeholder="e.g. Abhaya Ayurveda Clinic, Bangalore"/>
+              </div>
+              <div class="cf-group">
+                <label>Cover Image URL</label>
+                <input type="url" id="pf-image" placeholder="https://example.com/image.jpg"/>
+              </div>
+              <div class="cf-group cf-full">
+                <label>Registration Link</label>
+                <input type="url" id="pf-reglink" placeholder="https://forms.google.com/… or any registration URL"/>
+              </div>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:center;margin-top:1.5rem;flex-wrap:wrap;">
+              <button type="submit" class="a-btn-primary" id="pfSubmitBtn">
+                <span id="pfBtnText">Publish Program ✦</span>
+              </button>
+              <p class="cf-result" id="pfResult"></p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Existing Programs -->
+        <div class="a-card" style="margin-top:2rem;">
+          <div class="a-card-header">
+            <h3>Published Programs</h3>
+            <span id="programCount" style="font-size:0.85rem;color:var(--text-muted)"></span>
+          </div>
+          <div id="programList" class="program-list">
+            <div class="t-loading">Loading programs…</div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.a-main -->
+  </div><!-- /#adminShell -->
+
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

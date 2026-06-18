@@ -1,0 +1,255 @@
+/* ============================================================
+   AyuSutra — Error Page Styles
+   Ayurvedic-themed error pages (401, 403, 404, 500, 501, 502)
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-deep:     #1A0E04;
+  --bg-card:     #2A1A08;
+  --gold:        #D4A017;
+  --gold-deep:   #A07820;
+  --saffron:     #E8760A;
+  --cream:       #F5EDD8;
+  --green:       #4A7C59;
+  --red:         #C0392B;
+  --text:        #EDE0C8;
+  --text-muted:  #9A8568;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Crimson Pro', Georgia, serif;
+  background: var(--bg-deep);
+  color: var(--text);
+  overflow: hidden;
+  position: relative;
+  font-size: 18px;
+}
+
+/* ── Ambient background glow ────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  top: -40%; left: -40%;
+  width: 180%; height: 180%;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(212,160,23,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(232,118,10,0.06) 0%, transparent 50%);
+  animation: ambientShift 12s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes ambientShift {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-5%, 3%) scale(1.05); }
+}
+
+/* ── Floating particles ─────────────────────────────────────── */
+.particle {
+  position: fixed;
+  border-radius: 50%;
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  10%  { opacity: 0.25; }
+  90%  { opacity: 0.25; }
+  100% { transform: translateY(-100vh) translateX(40px); opacity: 0; }
+}
+
+/* ── Main container ─────────────────────────────────────────── */
+.error-container {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 640px;
+  padding: 3.5rem 2.5rem;
+}
+
+/* ── Lotus mandala decoration ───────────────────────────────── */
+.error-mandala {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 1.8rem;
+  opacity: 0.35;
+  animation: gentleRotate 60s linear infinite;
+  filter: drop-shadow(0 0 25px rgba(212,160,23,0.25));
+}
+
+@keyframes gentleRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Error code ─────────────────────────────────────────────── */
+.error-code {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 8rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--saffron) 50%, var(--gold) 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s ease-in-out infinite;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* ── OM symbol ──────────────────────────────────────────────── */
+.error-om {
+  font-size: 2.2rem;
+  color: var(--gold);
+  opacity: 0.5;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.5rem;
+}
+
+/* ── Title ──────────────────────────────────────────────────── */
+.error-title {
+  font-family: 'Yatra One', cursive;
+  font-size: 2.2rem;
+  color: var(--cream);
+  margin-bottom: 1rem;
+}
+
+/* ── Message ────────────────────────────────────────────────── */
+.error-message {
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── Decorative divider ─────────────────────────────────────── */
+.error-divider {
+  width: 140px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 2rem;
+  border: none;
+}
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.error-actions {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.error-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 2.4rem;
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.error-btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--saffron));
+  color: var(--bg-deep);
+  box-shadow: 0 4px 20px rgba(212,160,23,0.3);
+}
+.error-btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 35px rgba(212,160,23,0.5);
+}
+
+.error-btn-secondary {
+  background: transparent;
+  color: var(--gold);
+  border: 1.5px solid rgba(212,160,23,0.4);
+}
+.error-btn-secondary:hover {
+  background: rgba(212,160,23,0.1);
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+/* ── Ayurvedic quote ────────────────────────────────────────── */
+.error-quote {
+  margin-top: 3rem;
+  padding: 1.4rem 1.8rem;
+  background: rgba(212,160,23,0.05);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 14px 14px 0;
+  text-align: left;
+}
+.error-quote p {
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+.error-quote cite {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  color: var(--gold-deep);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ── Herb watermark ─────────────────────────────────────────── */
+.error-herb-watermark {
+  position: fixed;
+  bottom: -60px;
+  right: -40px;
+  width: 380px;
+  opacity: 0.06;
+  transform: rotate(-15deg);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Fade-in animation for container ────────────────────────── */
+.error-container {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .error-code { font-size: 5rem; }
+  .error-title { font-size: 1.6rem; }
+  .error-message { font-size: 1.1rem; }
+  .error-mandala { width: 130px; height: 130px; }
+  .error-container { padding: 2rem 1.4rem; }
+  .error-btn { padding: 0.85rem 1.8rem; font-size: 1.05rem; }
+  .error-quote p { font-size: 1rem; }
+}

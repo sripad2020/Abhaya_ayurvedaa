@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Abhaya Ayurveda – {{ title }}</title>
+  <meta name="description" content="{{ message }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Yatra+One&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/error.css"/>
+</head>
+<body>
+
+  <!-- Particle container (JS will populate) -->
+  <div id="particleContainer"></div>
+
+  <!-- Herb watermark -->
+  <img src="/static/img/ayurvedic_herbs.png" alt="" class="error-herb-watermark" loading="lazy"/>
+
+  <div class="error-container">
+
+    <!-- Rotating mandala -->
+    <img src="/static/img/lotus_mandala.png" alt="Lotus Mandala" class="error-mandala"/>
+
+    <!-- Error code -->
+    <div class="error-code">{{ code }}</div>
+
+    <!-- OM divider -->
+    <div class="error-om">✦ ॐ ✦</div>
+
+    <!-- Title & message -->
+    <h1 class="error-title">{{ title }}</h1>
+    <hr class="error-divider"/>
+    <p class="error-message">{{ message }}</p>
+
+    <!-- Action buttons -->
+    <div class="error-actions">
+      <a href="/" class="error-btn error-btn-primary">🏠 Return Home</a>
+      <a href="javascript:history.back()" class="error-btn error-btn-secondary">← Go Back</a>
+    </div>
+
+    <!-- Ayurvedic wisdom quote -->
+    <div class="error-quote">
+      <p>"{{ quote }}"</p>
+      <cite>— {{ quote_source }}</cite>
+    </div>
+
+  </div>
+
+  <script src="/static/js/error.js"></script>
+</body>
+</html>

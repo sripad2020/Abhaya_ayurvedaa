@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhaya Ayurveda – Book a Consultation</title>
+  <meta name="description" content="Book a personalised Ayurvedic consultation with Abhaya Ayurveda specialists. Share your concerns for diabetes, thyroid, skin, eye, hair, or body conditions and begin your healing journey." />
+
+  <!-- Fonts (same as index.html) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Yatra+One&display=swap" rel="stylesheet" />
+
+  <!-- Global Abhaya Ayurveda styles -->
+  <link rel="stylesheet" href="/static/css/style.css" />
+
+  <!-- Consultation page styles -->
+  <link rel="stylesheet" href="/static/css/consult.css" />
+</head>
+<body>
+
+  <!-- WATERMARK BACKGROUND -->
+  <div class="watermark-bg" aria-hidden="true"></div>
+
+  <!-- PARTICLE LAYER -->
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <!-- CURSOR GLOW -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- MOBILE NAV DRAWER -->
+  <div class="mobile-nav-overlay" id="mobileOverlay"></div>
+  <nav class="mobile-nav-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <button class="mobile-nav-close" id="mobileClose" aria-label="Close menu">✕</button>
+    <a href="/" class="mobile-nav-brand">
+      <img src="/static/img/logo.png" class="brand-logo" style="height: 36px; width: 36px; border-radius: 50%; object-fit: contain; vertical-align: middle; flex-shrink: 0; margin-right: 0.25rem;" alt="Abhaya Ayurveda Logo">
+      <span class="brand-name">Abhaya Ayurveda</span>
+    </a>
+    <ul class="mobile-nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#conditions">Conditions</a></li>
+      <li><a href="/#prakruti">Prakruti</a></li>
+      <li><a href="/assess">Assessments</a></li>
+      <li><a href="/features">Features</a></li>
+      <li><a href="/consult" class="active-link">Consult</a></li>
+    </ul>
+    <a href="/consult" class="mobile-nav-cta">Book Free Consultation ✦</a>
+  </nav>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <a href="/" class="nav-brand">
+      <img src="/static/img/logo.png" class="brand-logo" style="height: 36px; width: 36px; border-radius: 50%; object-fit: contain; vertical-align: middle; flex-shrink: 0; margin-right: 0.25rem;" alt="Abhaya Ayurveda Logo">
+      <span class="brand-name">Abhaya Ayurveda</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#conditions">Conditions</a></li>
+      <li><a href="/#prakruti">Prakruti</a></li>
+      <li><a href="/assess">Assessments</a></li>
+      <li><a href="/features">Features</a></li>
+      <li><a href="/consult" class="active-link">Consult</a></li>
+    </ul>
+    <a href="/consult" class="nav-cta">Book Now ✦</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ===== CONSULT PAGE ===== -->
+  <div class="consult-wrapper">
+
+    <!-- Decorative rings -->
+    <div class="ch-ring ch-ring-1" aria-hidden="true"></div>
+    <div class="ch-ring ch-ring-2" aria-hidden="true"></div>
+
+    <!-- Hero Header -->
+    <header class="consult-hero">
+      <span class="consult-eyebrow">Begin Your Healing Journey</span>
+      <h1>Book Your Ayurvedic<br/><em>Consultation</em></h1>
+      <p>
+        Share your concerns with our Ayurvedic physicians. We will craft a personalised,
+        root-cause healing protocol — just for you.
+      </p>
+      <div class="consult-trust-row">
+        <span class="trust-badge">✦ Free First Consultation</span>
+        <span class="trust-badge">✦ 100% Natural Protocols</span>
+        <span class="trust-badge">✦ Personalised Care</span>
+      </div>
+    </header>
+
+    <!-- Form Layout: Info Panel + Form Card -->
+    <div class="consult-form-wrap">
+
+      <!-- Left: Info Panel -->
+      <aside class="consult-info-panel">
+        <span class="info-panel-icon">🌿</span>
+        <h3>Why Consult Abhaya Ayurveda?</h3>
+        <p>
+          Our physicians combine 5000 years of Ayurvedic wisdom with modern clinical
+          insights to address root causes — not just symptoms.
+        </p>
+
+        <div class="info-features">
+          <div class="info-feature"><span class="info-dot"></span><span>Personalised Prakruti assessment before every protocol</span></div>
+          <div class="info-feature"><span class="info-dot"></span><span>Evidence-informed herbal formulations</span></div>
+          <div class="info-feature"><span class="info-dot"></span><span>Panchakarma & lifestyle guidance included</span></div>
+          <div class="info-feature"><span class="info-dot"></span><span>Follow-up support throughout your healing journey</span></div>
+        </div>
+
+        <div class="info-divider"></div>
+
+        <a href="mailto:abhayaayurveda0105@gmail.com" class="info-contact-item">
+          <span class="ico">📧</span>
+          <div>
+            <strong>Email Us</strong>
+            <span>abhayaayurveda0105@gmail.com</span>
+          </div>
+        </a>
+        <a href="tel:+918951001707" class="info-contact-item">
+          <span class="ico">📞</span>
+          <div>
+            <strong>Call Us</strong>
+            <span>+91 8951001707</span>
+          </div>
+        </a>
+
+        <div class="info-divider"></div>
+
+        <p style="font-size:0.82rem;color:rgba(255,248,236,0.5);line-height:1.6;">
+          "Hitahitam sukham dukham ayustasya hitahitam — 
+          Manam ca tacca yatroktam ayurveda sa uchyate"
+          <br/><em style="color:rgba(212,160,23,0.6);">— Charaka Samhita</em>
+        </p>
+      </aside>
+
+      <!-- Right: Form Card -->
+      <main class="consult-form-card" role="main">
+
+        <!-- Card Header -->
+        <div class="form-card-header">
+          <h2>Consultation Request</h2>
+          <p>Fill in the details below — we will respond within 24 hours.</p>
+        </div>
+
+        <!-- Form -->
+        <form id="consultForm" novalidate>
+
+          <!-- ── Personal Information ── -->
+          <div class="c-form-block">
+            <p class="c-section-label">Personal Information</p>
+
+            <!-- Full Name -->
+            <div class="c-form-group" id="fg-name">
+              <label for="cName">Full Name <span class="c-req">*</span></label>
+              <div class="c-input-wrap">
+                <span class="c-input-icon">👤</span>
+                <input
+                  type="text"
+                  id="cName"
+                  name="name"
+                  placeholder="e.g. Arjun Mehta"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+              <span class="c-field-err" id="err-name"></span>
+            </div>
+
+            <div class="c-form-row">
+              <!-- Age -->
+              <div class="c-form-group" id="fg-age">
+                <label for="cAge">Age <span class="c-req">*</span></label>
+                <div class="c-input-wrap">
+                  <span class="c-input-icon">🎂</span>
+                  <input
+                    type="number"
+                    id="cAge"
+                    name="age"
+                    placeholder="e.g. 32"
+                    min="1"
+                    max="120"
+                    required
+                  />
+                </div>
+                <span class="c-field-err" id="err-age"></span>
+              </div>
+
+              <!-- Email -->
+              <div class="c-form-group" id="fg-email">
+                <label for="cEmail">Email <span class="c-req">*</span></label>
+                <div class="c-input-wrap">
+                  <span class="c-input-icon">📧</span>
+                  <input
+                    type="email"
+                    id="cEmail"
+                    name="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+                <span class="c-field-err" id="err-email"></span>
+              </div>
+            </div>
+
+            <!-- Sex -->
+            <div class="c-form-group" id="fg-sex">
+              <label>Sex <span class="c-req">*</span></label>
+              <div class="c-sex-row" role="group" aria-label="Select sex">
+                <button type="button" class="c-sex-btn" data-value="Male" id="sex-male">♂ Male</button>
+                <button type="button" class="c-sex-btn" data-value="Female" id="sex-female">♀ Female</button>
+                <button type="button" class="c-sex-btn" data-value="Other" id="sex-other">⚧ Other</button>
+              </div>
+              <input type="hidden" id="cSex" name="sex" />
+              <span class="c-field-err" id="err-sex"></span>
+            </div>
+          </div>
+
+          <!-- ── Condition ── -->
+          <div class="c-form-block">
+            <p class="c-section-label">Select Your Condition</p>
+            <div class="c-disease-grid" role="radiogroup" aria-label="Select condition" id="fg-disease">
+
+              <label class="c-disease-pill">
+                <input type="radio" name="cDisease" value="Diabetes" id="cd-diabetes" />
+                <span class="pill-inner">
+                  <span class="p-icon">🩸</span>
+                  <span class="p-name">Diabetes</span>
+                </span>
+              </label>
+
+              <label class="c-disease-pill">
+                <input type="radio" name="cDisease" value="Thyroid" id="cd-thyroid" />
+                <span class="pill-inner">
+                  <span class="p-icon">🦋</span>
+                  <span class="p-name">Thyroid</span>
+                </span>
+              </label>
+
+              <label class="c-disease-pill">
+                <input type="radio" name="cDisease" value="Skin Disease" id="cd-skin" />
+                <span class="pill-inner">
+                  <span class="p-icon">🧴</span>
+                  <span class="p-name">Skin Disease</span>
+                </span>
+              </label>
+
+              <label class="c-disease-pill">
+  <input type="radio" name="cDisease" value="Arthritis" id="cd-arthritis" />
+  <span class="pill-inner">
+    <span class="p-icon">🚶</span>
+    <span class="p-name">Arthritis</span>
+  </span>
+</label>
+
+              <label class="c-disease-pill">
+                <input type="radio" name="cDisease" value="Hair Disease" id="cd-hair" />
+                <span class="pill-inner">
+                  <span class="p-icon">💇</span>
+                  <span class="p-name">Hair Disease</span>
+                </span>
+              </label>
+
+              <label class="c-disease-pill">
+                <input type="radio" name="cDisease" value="Body Disease" id="cd-body" />
+                <span class="pill-inner">
+                  <span class="p-icon">🙍‍♀️</span>
+                  <span class="p-name">Women Health</span>
+                </span>
+              </label>
+
+            </div>
+            <span class="c-field-err" id="err-disease"></span>
+          </div>
+
+          <!-- ── Additional Details ── -->
+          <div class="c-form-block">
+            <p class="c-section-label">Additional Details</p>
+            <div class="c-form-group">
+              <label for="cMessage">
+                Describe Your Symptoms
+                <span class="c-optional">(optional)</span>
+              </label>
+              <textarea
+                id="cMessage"
+                name="message"
+                maxlength="1000"
+                placeholder="Briefly describe your symptoms, duration, prior treatments, or any other relevant information…"
+              ></textarea>
+              <span class="c-char-count"><span id="charCount">0</span> / 1000</span>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" id="cSubmitBtn" class="c-submit-btn">
+            <span id="cBtnContent">
+              Request Consultation ✦
+            </span>
+          </button>
+
+          <p class="c-privacy">
+            🔒 Your information is securely stored and never shared with third parties.
+          </p>
+
+        </form>
+
+        <!-- Success State (shown after submit) -->
+        <div class="c-success-state" id="cSuccessState">
+          <span class="c-success-mandala">☸</span>
+          <h3>Consultation Submitted!</h3>
+          <p>
+            Thank you for reaching out. Our Ayurvedic physician will review your details
+            and contact you within 24 hours to begin your personalised healing protocol.
+          </p>
+          <br/>
+          <a href="/" class="btn btn-ghost" style="margin-top:1rem;">← Return to Home</a>
+        </div>
+
+      </main>
+    </div><!-- /.consult-form-wrap -->
+
+    <!-- Page Footer -->
+    <footer class="consult-page-footer">
+      <p>© 2025 Abhaya Ayurveda. All rights reserved. </p>
+    </footer>
+
+  </div><!-- /.consult-wrapper -->
+
+  <!-- Toast Notification -->
+  <div id="consultToast" role="alert" aria-live="polite">
+    <span class="toast-icon" id="consultToastIcon"></span>
+    <span id="consultToastMsg"></span>
+  </div>
+
+  <!-- Global Abhaya Ayurveda JS (navbar, particles, cursor) -->
+  <script src="/static/js/script.js"></script>
+
+  <!-- Consult page JS -->
+  <script src="/static/js/consult.js"></script>
+
+</body>
+</html>

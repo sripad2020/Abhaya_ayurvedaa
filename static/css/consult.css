@@ -1,0 +1,654 @@
+/* ============================================================
+   AyuSutra — consult.css
+   Consultation page — warm gold/cream theme matching index.html
+   ============================================================ */
+
+/* ── ACTIVE NAV LINK ────────────────────────────────────────── */
+.active-link {
+  color: var(--saffron) !important;
+}
+.active-link::after {
+  width: 100% !important;
+}
+
+/* ── PAGE LAYOUT ────────────────────────────────────────────── */
+.consult-wrapper {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding: 8rem 5% 6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── CONSULT HERO ───────────────────────────────────────────── */
+.consult-hero {
+  text-align: center;
+  margin-bottom: 4rem;
+  max-width: 700px;
+  width: 100%;
+}
+
+.consult-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--saffron);
+  display: block;
+  margin-bottom: 0.75rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s ease forwards;
+}
+
+.consult-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 900;
+  color: var(--brown-dark);
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s ease forwards;
+}
+
+.consult-hero h1 em {
+  color: var(--saffron);
+  font-style: italic;
+}
+
+.consult-hero p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  max-width: 560px;
+  margin: 0 auto 1.75rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s ease forwards;
+}
+
+/* Trust badges */
+.consult-trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s ease forwards;
+}
+
+.trust-badge {
+  background: rgba(212, 160, 23, 0.1);
+  border: 1px solid rgba(212, 160, 23, 0.3);
+  border-radius: 50px;
+  padding: 0.4rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold-deep);
+  letter-spacing: 0.04em;
+  font-family: var(--font-body);
+}
+
+/* ── FORM LAYOUT ─────────────────────────────────────────────── */
+.consult-form-wrap {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* ── INFO PANEL ─────────────────────────────────────────────── */
+.consult-info-panel {
+  background: linear-gradient(160deg, var(--brown-dark) 0%, #3D1E08 100%);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  color: var(--cream);
+  position: sticky;
+  top: 100px;
+  box-shadow: var(--shadow-deep);
+  opacity: 0;
+  animation: fadeUp 0.8s 0.5s ease forwards;
+}
+
+.info-panel-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.consult-info-panel h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--gold-light);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.consult-info-panel p {
+  font-size: 0.95rem;
+  color: rgba(255, 248, 236, 0.65);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.info-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.info-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: rgba(255, 248, 236, 0.75);
+}
+
+.info-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+  margin-top: 0.45em;
+}
+
+.info-divider {
+  height: 1px;
+  background: rgba(212, 160, 23, 0.2);
+  margin: 1.5rem 0;
+}
+
+.info-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+  color: rgba(255, 248, 236, 0.7);
+  transition: color 0.2s;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.info-contact-item:hover { color: var(--gold-light); }
+.info-contact-item .ico { font-size: 1.3rem; }
+
+.info-contact-item strong {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: block;
+}
+
+/* ── FORM CARD ───────────────────────────────────────────────── */
+.consult-form-card {
+  background: var(--white);
+  border: 1px solid rgba(212, 160, 23, 0.18);
+  border-radius: var(--radius-lg);
+  padding: 3rem;
+  box-shadow: 0 10px 60px rgba(42, 26, 8, 0.08);
+  opacity: 0;
+  animation: fadeUp 0.8s 0.7s ease forwards;
+}
+
+.form-card-header {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(212, 160, 23, 0.15);
+}
+
+.form-card-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--brown-dark);
+  margin-bottom: 0.35rem;
+}
+
+.form-card-header p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* ── SECTION DIVIDER ────────────────────────────────────────── */
+.c-section-label {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--saffron);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 1.25rem;
+}
+
+.c-section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(212, 160, 23, 0.3), transparent);
+}
+
+/* ── FORM ROWS & GROUPS ─────────────────────────────────────── */
+.c-form-block {
+  margin-bottom: 2rem;
+}
+
+.c-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.c-form-group {
+  margin-bottom: 1.25rem;
+}
+
+.c-form-group label {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brown-dark);
+  margin-bottom: 0.5rem;
+}
+
+.c-req { color: var(--saffron); }
+
+.c-optional {
+  font-weight: 400;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.82rem;
+}
+
+.c-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.c-input-icon {
+  position: absolute;
+  left: 0.9rem;
+  font-size: 1rem;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.65;
+}
+
+.c-form-group input,
+.c-form-group select,
+.c-form-group textarea {
+  width: 100%;
+  padding: 0.85rem 1rem 0.85rem 2.7rem;
+  background: var(--cream);
+  border: 1.5px solid rgba(212, 160, 23, 0.25);
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text-body);
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.c-form-group textarea {
+  padding-left: 1rem;
+  resize: vertical;
+  min-height: 110px;
+}
+
+.c-form-group input:focus,
+.c-form-group select:focus,
+.c-form-group textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.15);
+  background: var(--white);
+}
+
+.c-form-group input.error,
+.c-form-group select.error,
+.c-form-group textarea.error {
+  border-color: var(--red-indian);
+  box-shadow: 0 0 0 3px rgba(139, 26, 26, 0.1);
+}
+
+.c-select-wrap::after {
+  content: '▾';
+  position: absolute;
+  right: 1rem;
+  color: var(--gold);
+  pointer-events: none;
+  font-size: 0.9rem;
+}
+
+.c-field-err {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--red-indian);
+  margin-top: 0.35rem;
+  min-height: 1em;
+  font-style: italic;
+}
+
+/* ── SEX SELECTOR ───────────────────────────────────────────── */
+.c-sex-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.c-sex-btn {
+  flex: 1;
+  min-width: 95px;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(212, 160, 23, 0.25);
+  background: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.25s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.c-sex-btn:hover {
+  border-color: var(--gold);
+  color: var(--brown-dark);
+}
+
+.c-sex-btn.selected {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(212, 160, 23, 0.12), rgba(232, 118, 10, 0.06));
+  color: var(--brown-dark);
+  box-shadow: 0 2px 12px rgba(212, 160, 23, 0.2);
+}
+
+/* ── DISEASE PILL GRID ──────────────────────────────────────── */
+.c-disease-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+
+.c-disease-pill {
+  position: relative;
+  cursor: pointer;
+}
+
+.c-disease-pill input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.c-disease-pill .pill-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 1.1rem 0.75rem;
+  border: 1.5px solid rgba(212, 160, 23, 0.2);
+  border-radius: 14px;
+  background: var(--cream);
+  text-align: center;
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.c-disease-pill .pill-inner .p-icon { font-size: 1.6rem; }
+
+.c-disease-pill .pill-inner .p-name {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color 0.22s;
+  letter-spacing: 0.03em;
+}
+
+.c-disease-pill input[type="radio"]:checked + .pill-inner {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(212, 160, 23, 0.14), rgba(232, 118, 10, 0.06));
+  box-shadow: 0 4px 20px rgba(212, 160, 23, 0.25);
+}
+
+.c-disease-pill input[type="radio"]:checked + .pill-inner .p-name {
+  color: var(--brown-dark);
+}
+
+.c-disease-pill .pill-inner:hover {
+  border-color: var(--gold);
+  background: rgba(212, 160, 23, 0.08);
+  transform: translateY(-2px);
+}
+
+/* ── CHAR COUNT ─────────────────────────────────────────────── */
+.c-char-count {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: right;
+  margin-top: 0.3rem;
+}
+
+/* ── SUBMIT BUTTON ──────────────────────────────────────────── */
+.c-submit-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--saffron) 100%);
+  color: var(--white);
+  letter-spacing: 0.04em;
+  transition: transform 0.25s, box-shadow 0.25s, filter 0.25s;
+  box-shadow: 0 6px 25px rgba(212, 160, 23, 0.45);
+  margin-top: 0.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.c-submit-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.2));
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.c-submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(212, 160, 23, 0.55);
+  filter: brightness(1.05);
+}
+
+.c-submit-btn:hover::after { opacity: 1; }
+.c-submit-btn:active { transform: translateY(0); }
+
+.c-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ── PRIVACY NOTE ───────────────────────────────────────────── */
+.c-privacy {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 1rem;
+  line-height: 1.5;
+}
+
+.c-privacy a { color: var(--gold-deep); text-decoration: underline; }
+
+/* ── SUCCESS STATE ──────────────────────────────────────────── */
+.c-success-state {
+  text-align: center;
+  padding: 3rem 2rem;
+  animation: fadeUp 0.6s ease forwards;
+  display: none;
+}
+
+.c-success-state.show { display: block; }
+
+.c-success-mandala {
+  font-size: 4.5rem;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 1.25rem;
+  animation: rotSlow 8s linear infinite;
+  text-shadow: 0 0 30px rgba(212, 160, 23, 0.5);
+}
+
+.c-success-state h3 {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  color: var(--brown-dark);
+  margin-bottom: 0.75rem;
+}
+
+.c-success-state p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* ── SPINNER ────────────────────────────────────────────────── */
+.c-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: cSpin 0.7s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes cSpin { to { transform: rotate(360deg); } }
+
+/* ── TOAST NOTIFICATION ─────────────────────────────────────── */
+#consultToast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(120px);
+  background: var(--white);
+  border: 1px solid rgba(212, 160, 23, 0.25);
+  backdrop-filter: blur(16px);
+  border-radius: 14px;
+  padding: 1rem 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-family: var(--font-body);
+  color: var(--text-body);
+  box-shadow: 0 20px 60px rgba(42, 26, 8, 0.15);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s;
+  opacity: 0;
+  z-index: 9999;
+  max-width: 90vw;
+}
+
+#consultToast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+#consultToast.success { border-color: rgba(45, 94, 46, 0.4); }
+#consultToast.error   { border-color: rgba(139, 26, 26, 0.4); }
+
+#consultToast .toast-icon { font-size: 1.3rem; flex-shrink: 0; }
+
+/* ── CONSULT PAGE FOOTER ────────────────────────────────────── */
+.consult-page-footer {
+  text-align: center;
+  margin-top: 4rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  max-width: 1100px;
+  width: 100%;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(212, 160, 23, 0.15);
+}
+
+.consult-page-footer a { color: var(--gold-deep); text-decoration: underline; }
+
+/* ── DECORATIVE RINGS (behind hero) ────────────────────────── */
+.ch-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 160, 23, 0.1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ch-ring-1 {
+  width: 600px; height: 600px;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  animation: rotSlow 60s linear infinite;
+}
+
+.ch-ring-2 {
+  width: 900px; height: 900px;
+  top: -150px; left: 50%;
+  transform: translateX(-50%);
+  animation: rotSlow 90s linear infinite reverse;
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .consult-form-wrap { grid-template-columns: 280px 1fr; gap: 2rem; }
+}
+
+@media (max-width: 900px) {
+  .consult-form-wrap { grid-template-columns: 1fr; }
+  .consult-info-panel { position: static; order: 2; }
+  .consult-form-card { order: 1; padding: 2rem 1.75rem; }
+}
+
+@media (max-width: 768px) {
+  .consult-wrapper { padding: 7rem 5% 5rem; }
+  .consult-form-card { padding: 1.75rem 1.25rem; }
+}
+
+@media (max-width: 600px) {
+  .c-form-row { grid-template-columns: 1fr; }
+  .c-disease-grid { grid-template-columns: repeat(2, 1fr); }
+  .c-sex-row { flex-direction: column; }
+  .c-sex-btn { width: 100%; }
+  .consult-wrapper { padding: 6.5rem 4% 4rem; }
+}

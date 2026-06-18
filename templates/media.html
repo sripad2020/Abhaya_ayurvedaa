@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Abhaya Ayurveda – Media & Stories</title>
+  <meta name="description" content="Read real patient stories, watch Ayurvedic treatment videos, and explore expert blogs and articles from Abhaya Ayurveda."/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Yatra+One&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+  <link rel="stylesheet" href="/static/css/media.css"/>
+</head>
+<body>
+
+  <div class="watermark-bg" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav-overlay" id="mobileOverlay"></div>
+  <nav class="mobile-nav-drawer" id="mobileDrawer">
+    <button class="mobile-nav-close" id="mobileClose">✕</button>
+    <a href="/" class="mobile-nav-brand"><img src="/static/img/logo.png" class="brand-logo" style="height: 36px; width: 36px; border-radius: 50%; object-fit: contain; vertical-align: middle; flex-shrink: 0; margin-right: 0.25rem;" alt="Abhaya Ayurveda Logo"><span class="brand-name">Abhaya Ayurveda</span></a>
+    <ul class="mobile-nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#conditions">Conditions</a></li>
+      <li><a href="/assess">Assessments</a></li>
+      <li><a href="/features">Features</a></li>
+      <li><a href="/media" class="active-link">Media</a></li>
+      <li><a href="/consult">Consult</a></li>
+    </ul>
+    <a href="/consult" class="mobile-nav-cta">Book Free Consultation ✦</a>
+  </nav>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <a href="/" class="nav-brand"><img src="/static/img/logo.png" class="brand-logo" style="height: 36px; width: 36px; border-radius: 50%; object-fit: contain; vertical-align: middle; flex-shrink: 0; margin-right: 0.25rem;" alt="Abhaya Ayurveda Logo"><span class="brand-name">Abhaya Ayurveda</span></a>
+    <ul class="nav-links">
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#conditions">Conditions</a></li>
+      <li><a href="/assess">Assessments</a></li>
+      <li><a href="/features">Features</a></li>
+      <li><a href="/media" class="active-link">Media</a></li>
+      <li><a href="/consult">Consult</a></li>
+    </ul>
+    <a href="/consult" class="nav-cta">Book Now ✦</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+
+  <!-- ===== PAGE ===== -->
+  <div class="media-page">
+
+    <!-- Hero -->
+    <header class="media-hero">
+      <div class="mh-ring mh-ring1" aria-hidden="true"></div>
+      <div class="mh-ring mh-ring2" aria-hidden="true"></div>
+      <span class="section-tag centered">Stories · Healing · Wisdom</span>
+      <h1 class="section-title centered">Abhaya Ayurveda <em>Media</em></h1>
+      <p class="media-hero-sub">
+        Real stories of transformation, expert-led treatment videos, and in-depth articles
+        rooted in ancient Ayurvedic science.
+      </p>
+
+      <!-- Stats bar -->
+      <div class="media-stats-row">
+        <div class="ms-stat"><span class="ms-num" id="stat-testimonials">—</span><span class="ms-label">Patient Stories</span></div>
+        <div class="ms-divider"></div>
+        <div class="ms-stat"><span class="ms-num" id="stat-videos">—</span><span class="ms-label">Treatment Videos</span></div>
+        <div class="ms-divider"></div>
+        <div class="ms-stat"><span class="ms-num" id="stat-blogs">—</span><span class="ms-label">Articles & Blogs</span></div>
+      </div>
+    </header>
+
+    <!-- Tab Bar -->
+    <div class="media-tabs" role="tablist">
+      <button class="m-tab active" role="tab" data-tab="testimonial" id="tab-testimonial" aria-selected="true">
+        <span class="t-icon">⭐</span> Patient Stories
+      </button>
+      <button class="m-tab" role="tab" data-tab="video" id="tab-video" aria-selected="false">
+        <span class="t-icon">▶</span> Videos
+      </button>
+      <button class="m-tab" role="tab" data-tab="blog" id="tab-blog" aria-selected="false">
+        <span class="t-icon">📖</span> Blogs & Articles
+      </button>
+    </div>
+
+    <!-- Content Panels -->
+    <main class="media-content" id="mediaContent">
+
+      <!-- TESTIMONIALS panel -->
+      <section class="m-panel active" id="panel-testimonial" role="tabpanel">
+        <div id="testimonial-grid" class="testimonial-grid">
+          <div class="m-loading"><span class="m-spinner"></span> Loading stories…</div>
+        </div>
+      </section>
+
+      <!-- VIDEOS panel -->
+      <section class="m-panel" id="panel-video" role="tabpanel">
+        <div id="video-grid" class="video-grid">
+          <div class="m-loading"><span class="m-spinner"></span> Loading videos…</div>
+        </div>
+      </section>
+
+      <!-- BLOG panel -->
+      <section class="m-panel" id="panel-blog" role="tabpanel">
+        <div id="blog-grid" class="blog-grid">
+          <div class="m-loading"><span class="m-spinner"></span> Loading articles…</div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- CTA Strip -->
+    <section class="media-cta-strip">
+      <p>Ready to begin your own healing journey?</p>
+      <a href="/consult" class="btn btn-gold btn-large">Book a Free Consultation ✦</a>
+    </section>
+
+  </div><!-- /.media-page -->
+
+  <script src="/static/js/script.js"></script>
+  <script src="/static/js/media.js"></script>
+</body>
+</html>
