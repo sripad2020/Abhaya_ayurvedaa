@@ -1,0 +1,16 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Doctors profiles: anyone can view doctor photos, but direct client uploads are blocked.
+    // Uploads are processed securely by the FastAPI server using the Firebase Admin SDK.
+    match /doctors/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+    
+    // Deny all other read/write access.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
